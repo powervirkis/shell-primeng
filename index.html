@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fleet Management Dashboard</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <!-- Sidebar collapse button -->
+            <button class="sidebar-collapse-btn" id="sidebarCollapseBtn">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-ship"></i>
+                    <span>Fleet Admin</span>
+                </div>
+                <button class="toggle-btn" id="toggleBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <div class="menu-item">
+                    <a href="#" class="menu-link active">
+                        <i class="fas fa-ship"></i>
+                        <span class="menu-text">Fleet Management</span>
+                        <i class="fas fa-chevron-right dropdown-arrow"></i>
+                    </a>
+                    <div class="submenu">
+                        <a href="#" class="submenu-link">Manage ES</a>
+                    </div>
+                </div>
+                
+                <div class="menu-item">
+                    <a href="#" class="menu-link">
+                        <i class="fas fa-chart-line"></i>
+                        <span class="menu-text">Monitoring</span>
+                    </a>
+                </div>
+                
+                <div class="menu-item">
+                    <a href="#" class="menu-link">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span class="menu-text">Alarms and Alerts</span>
+                        <i class="fas fa-chevron-right dropdown-arrow"></i>
+                    </a>
+                    <div class="submenu">
+                        <a href="https://alarmconfig.pds-dev.ionamerica.priv/dashboard" class="submenu-link" target="_blank" rel="noopener noreferrer">Alarm Configuration</a>
+                        <a href="#" class="submenu-link">Alarm Event Generation</a>
+                        <a href="#" class="submenu-link">Alarm Query Interface</a>
+                        <a href="#" class="submenu-link">Automated Workflows</a>
+                    </div>
+                </div>
+                
+                <div class="menu-item">
+                    <a href="#" class="menu-link">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span class="menu-text">Dashboards</span>
+                        <i class="fas fa-chevron-right dropdown-arrow"></i>
+                    </a>
+                    <div class="submenu">
+                        <a href="#" class="submenu-link">Reports</a>
+                        <a href="#" class="submenu-link">Graphing Dashboards for APC</a>
+                        <a href="#" class="submenu-link">Tableau</a>
+                        <a href="#" class="submenu-link">Time Series Query</a>
+                    </div>
+                </div>
+                
+                <div class="menu-item">
+                    <a href="#" class="menu-link">
+                        <i class="fas fa-cogs"></i>
+                        <span class="menu-text">Workflow Automation</span>
+                        <i class="fas fa-chevron-right dropdown-arrow"></i>
+                    </a>
+                    <div class="submenu">
+                        <a href="#" class="submenu-link">Jupyter-based Workbooks</a>
+                        <a href="#" class="submenu-link">Unified Workflow Engine</a>
+                        <a href="#" class="submenu-link">Log and Auditing</a>
+                    </div>
+                </div>
+                
+                <div class="menu-item">
+                    <a href="#" class="menu-link">
+                        <i class="fas fa-user-cog"></i>
+                        <span class="menu-text">Administration</span>
+                        <i class="fas fa-chevron-right dropdown-arrow"></i>
+                    </a>
+                    <div class="submenu">
+                        <a href="#" class="submenu-link">Users and Access</a>
+                        <a href="https://smuweb.pds-dev.ionamerica.priv" class="submenu-link" target="_blank" rel="noopener noreferrer">SMU-web</a>
+                        <a href="#" class="submenu-link">Firmware Management</a>
+                        <a href="#" class="submenu-link">CSIP Customer Enrollment</a>
+                        <a href="#" class="submenu-link">Telemetry Tag Management</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <h1 class="header-title">Fleet Management Dashboard</h1>
+                <div class="header-controls">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search...">
+                    </div>
+                    <div class="selected-device" id="selectedDevice">
+                        <i class="fas fa-microchip selected-device-icon"></i>
+                        <span class="selected-device-label" id="selectedDeviceLabel"></span>
+                        <button class="selected-device-clear" id="clearSelectedDevice" title="Clear selection">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="user-info">
+                        <span>Admin User</span>
+                        <div class="avatar">AU</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <!-- Widget Grid -->
+                <div class="widget-grid" id="widgetGrid">
+                    <!-- Empty placeholder widgets -->
+                    <div class="widget-placeholder" data-widget-id="1">
+                        <div class="placeholder-content">
+                            <i class="fas fa-plus-circle placeholder-icon"></i>
+                            <span class="placeholder-text">Add Instrument</span>
+                        </div>
+                    </div>
+
+                    <div class="widget-placeholder" data-widget-id="2">
+                        <div class="placeholder-content">
+                            <i class="fas fa-plus-circle placeholder-icon"></i>
+                            <span class="placeholder-text">Add Instrument</span>
+                        </div>
+                    </div>
+
+                    <div class="widget-placeholder" data-widget-id="3">
+                        <div class="placeholder-content">
+                            <i class="fas fa-plus-circle placeholder-icon"></i>
+                            <span class="placeholder-text">Add Instrument</span>
+                        </div>
+                    </div>
+
+                    <div class="widget-placeholder" data-widget-id="4">
+                        <div class="placeholder-content">
+                            <i class="fas fa-plus-circle placeholder-icon"></i>
+                            <span class="placeholder-text">Add Instrument</span>
+                        </div>
+                    </div>
+
+                    <!-- Add new widget button -->
+                    <div class="add-widget-btn" id="addWidgetBtn">
+                        <i class="fas fa-plus"></i>
+                        <span>Add New Widget</span>
+                    </div>
+                </div>
+
+                <!-- Charts Grid -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3 class="chart-title">Fleet Performance Analytics</h3>
+                            <select style="padding: 5px 10px; border: 1px solid #e2e8f0; border-radius: 5px;">
+                                <option>Last 7 days</option>
+                                <option>Last 30 days</option>
+                                <option>Last 3 months</option>
+                            </select>
+                        </div>
+                        <div class="chart-placeholder">
+                            📊 Performance Chart Placeholder
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3 class="chart-title">Recent Activity</h3>
+                        </div>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-icon" style="background: #667eea;">
+                                    <i class="fas fa-ship"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <div class="activity-title">Vessel MV-001 completed route</div>
+                                    <div class="activity-time">2 minutes ago</div>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon" style="background: #f093fb;">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <div class="activity-title">Engine alert on Vessel MV-045</div>
+                                    <div class="activity-time">15 minutes ago</div>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon" style="background: #4facfe;">
+                                    <i class="fas fa-wrench"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <div class="activity-title">Maintenance scheduled for MV-023</div>
+                                    <div class="activity-time">1 hour ago</div>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon" style="background: #fa709a;">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <div class="activity-title">Weekly performance report generated</div>
+                                    <div class="activity-time">3 hours ago</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Device Panel Toggle Button -->
+        <button class="device-panel-toggle" id="devicePanelToggle" title="Device Tree">
+            <i class="fas fa-sitemap"></i>
+        </button>
+
+        <!-- Device Panel -->
+        <div class="device-panel" id="devicePanel">
+            <div class="device-panel-header">
+                <h3 class="device-panel-title">Device Tree</h3>
+                <button class="device-panel-close" id="devicePanelClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="device-search">
+                <input type="text" id="deviceSearchInput" placeholder="Search devices..." />
+            </div>
+            
+            <div class="device-tree-container" id="deviceTreeContainer">
+                <!-- Device tree will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Instrument Selection Modal -->
+    <div class="modal-overlay" id="instrumentModal">
+        <div class="instrument-modal">
+            <div class="modal-header">
+                <h2 class="modal-title">Select Instrument</h2>
+                <button class="modal-close" id="modalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="instrument-grid">
+                <div class="instrument-option" data-instrument="vessel-count">
+                    <i class="fas fa-ship"></i>
+                    <div class="instrument-name">Active Vessels</div>
+                    <div class="instrument-desc">Monitor fleet vessel count and status</div>
+                </div>
+                <div class="instrument-option" data-instrument="system-alerts">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <div class="instrument-name">System Alerts</div>
+                    <div class="instrument-desc">Track active system alerts and warnings</div>
+                </div>
+                <div class="instrument-option" data-instrument="fuel-efficiency">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <div class="instrument-name">Fuel Efficiency</div>
+                    <div class="instrument-desc">Monitor overall fleet fuel efficiency</div>
+                </div>
+                <div class="instrument-option" data-instrument="maintenance">
+                    <i class="fas fa-wrench"></i>
+                    <div class="instrument-name">Maintenance Due</div>
+                    <div class="instrument-desc">Track vessels requiring maintenance</div>
+                </div>
+                <div class="instrument-option" data-instrument="cargo-capacity">
+                    <i class="fas fa-boxes"></i>
+                    <div class="instrument-name">Cargo Capacity</div>
+                    <div class="instrument-desc">Monitor cargo load and capacity utilization</div>
+                </div>
+                <div class="instrument-option" data-instrument="weather-conditions">
+                    <i class="fas fa-cloud-sun"></i>
+                    <div class="instrument-name">Weather Conditions</div>
+                    <div class="instrument-desc">Current weather affecting fleet operations</div>
+                </div>
+                <div class="instrument-option" data-instrument="route-optimization">
+                    <i class="fas fa-route"></i>
+                    <div class="instrument-name">Route Optimization</div>
+                    <div class="instrument-desc">Track route efficiency and optimization</div>
+                </div>
+                <div class="instrument-option" data-instrument="crew-status">
+                    <i class="fas fa-users"></i>
+                    <div class="instrument-name">Crew Status</div>
+                    <div class="instrument-desc">Monitor crew availability and certifications</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sidebar toggle functionality
+        const sidebar = document.getElementById('sidebar');
+        const toggleBtn = document.getElementById('toggleBtn');
+        const sidebarCollapseBtn = document.getElementById('sidebarCollapseBtn');
+
+        // Mobile hamburger button
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('collapsed');
+        });
+
+        // Desktop sidebar collapse button
+        sidebarCollapseBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('collapsed');
+        });
+
+        // Theme toggle functionality
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+        
+        // Load saved theme or default to light
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        updateThemeIcon(savedTheme);
+        
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        });
+        
+        function updateThemeIcon(theme) {
+            if (theme === 'dark') {
+                themeIcon.className = 'fas fa-sun';
+                themeToggle.title = 'Toggle Light Mode';
+            } else {
+                themeIcon.className = 'fas fa-moon';
+                themeToggle.title = 'Toggle Dark Mode';
+            }
+        }
+
+        // Menu dropdown functionality
+        const menuItems = document.querySelectorAll('.menu-item');
+
+        menuItems.forEach(item => {
+            const menuLink = item.querySelector('.menu-link');
+            const hasSubmenu = item.querySelector('.submenu');
+            
+            if (hasSubmenu) {
+                menuLink.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    // Close other open menus
+                    menuItems.forEach(otherItem => {
+                        if (otherItem !== item) {
+                            otherItem.classList.remove('active');
+                        }
+                    });
+                    
+                    // Toggle current menu
+                    item.classList.toggle('active');
+                });
+            }
+        });
+
+        // Auto-collapse sidebar on mobile
+        if (window.innerWidth <= 768) {
+            sidebar.classList.add('collapsed');
+        }
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            if (window.innerWidth <= 768) {
+                sidebar.classList.add('collapsed');
+            }
+        });
+
+        // Widget Management System
+        const widgetGrid = document.getElementById('widgetGrid');
+        const addWidgetBtn = document.getElementById('addWidgetBtn');
+        const instrumentModal = document.getElementById('instrumentModal');
+        const modalClose = document.getElementById('modalClose');
+        let currentWidgetId = null;
+        let nextWidgetId = 5; // Start after initial 4 placeholders
+
+        // Instrument data templates
+        const instrumentTemplates = {
+            'vessel-count': {
+                title: 'Active Vessels',
+                icon: 'fas fa-ship',
+                gradient: 'linear-gradient(45deg, #667eea, #764ba2)',
+                value: '247',
+                change: '+12.5% from last month',
+                changeType: 'positive'
+            },
+            'system-alerts': {
+                title: 'System Alerts',
+                icon: 'fas fa-exclamation-triangle',
+                gradient: 'linear-gradient(45deg, #f093fb, #f5576c)',
+                value: '23',
+                change: '-8.2% from last week',
+                changeType: 'negative'
+            },
+            'fuel-efficiency': {
+                title: 'Fuel Efficiency',
+                icon: 'fas fa-tachometer-alt',
+                gradient: 'linear-gradient(45deg, #4facfe, #00f2fe)',
+                value: '89.2%',
+                change: '+3.1% from last week',
+                changeType: 'positive'
+            },
+            'maintenance': {
+                title: 'Maintenance Due',
+                icon: 'fas fa-wrench',
+                gradient: 'linear-gradient(45deg, #fa709a, #fee140)',
+                value: '15',
+                change: '+5 vessels this week',
+                changeType: 'positive'
+            },
+            'cargo-capacity': {
+                title: 'Cargo Capacity',
+                icon: 'fas fa-boxes',
+                gradient: 'linear-gradient(45deg, #a8edea, #fed6e3)',
+                value: '78.5%',
+                change: '+2.3% from last month',
+                changeType: 'positive'
+            },
+            'weather-conditions': {
+                title: 'Weather Alert',
+                icon: 'fas fa-cloud-sun',
+                gradient: 'linear-gradient(45deg, #ffecd2, #fcb69f)',
+                value: 'Moderate',
+                change: '3 weather warnings active',
+                changeType: 'neutral'
+            },
+            'route-optimization': {
+                title: 'Route Efficiency',
+                icon: 'fas fa-route',
+                gradient: 'linear-gradient(45deg, #a18cd1, #fbc2eb)',
+                value: '91.3%',
+                change: '+1.8% optimization gain',
+                changeType: 'positive'
+            },
+            'crew-status': {
+                title: 'Crew Available',
+                icon: 'fas fa-users',
+                gradient: 'linear-gradient(45deg, #fad0c4, #ffd1ff)',
+                value: '156',
+                change: '12 certifications expiring',
+                changeType: 'negative'
+            }
+        };
+
+        // Event listeners for placeholder widgets
+        function addPlaceholderListeners() {
+            document.querySelectorAll('.widget-placeholder').forEach(placeholder => {
+                placeholder.addEventListener('click', (e) => {
+                    currentWidgetId = e.target.closest('.widget-placeholder').dataset.widgetId;
+                    openInstrumentModal();
+                });
+            });
+        }
+
+        // Event listener for add widget button
+        addWidgetBtn.addEventListener('click', () => {
+            addNewWidgetPlaceholder();
+        });
+
+        // Modal event listeners
+        modalClose.addEventListener('click', closeInstrumentModal);
+        instrumentModal.addEventListener('click', (e) => {
+            if (e.target === instrumentModal) {
+                closeInstrumentModal();
+            }
+        });
+
+        // Instrument selection event listeners
+        document.querySelectorAll('.instrument-option').forEach(option => {
+            option.addEventListener('click', (e) => {
+                const instrumentType = e.target.closest('.instrument-option').dataset.instrument;
+                addInstrumentToWidget(currentWidgetId, instrumentType);
+                closeInstrumentModal();
+            });
+        });
+
+        function openInstrumentModal() {
+            instrumentModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeInstrumentModal() {
+            instrumentModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            currentWidgetId = null;
+        }
+
+        function addInstrumentToWidget(widgetId, instrumentType) {
+            const placeholder = document.querySelector(`[data-widget-id="${widgetId}"]`);
+            const template = instrumentTemplates[instrumentType];
+            
+            if (!placeholder || !template) return;
+
+            // Create populated widget
+            const widgetCard = document.createElement('div');
+            widgetCard.className = 'widget-card';
+            widgetCard.dataset.widgetId = widgetId;
+            widgetCard.innerHTML = `
+                <div class="widget-controls">
+                    <button class="widget-control-btn" onclick="editWidget('${widgetId}')" title="Edit">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="widget-control-btn" onclick="removeWidget('${widgetId}')" title="Remove">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+                <div class="widget-header">
+                    <span class="widget-title">${template.title}</span>
+                    <div class="widget-icon" style="background: ${template.gradient};">
+                        <i class="${template.icon}"></i>
+                    </div>
+                </div>
+                <div class="widget-value">${template.value}</div>
+                <div class="widget-change ${template.changeType}">
+                    <i class="fas fa-arrow-${template.changeType === 'positive' ? 'up' : template.changeType === 'negative' ? 'down' : 'right'}"></i>
+                    <span>${template.change}</span>
+                </div>
+            `;
+
+            // Replace placeholder with populated widget
+            placeholder.parentNode.replaceChild(widgetCard, placeholder);
+        }
+
+        function addNewWidgetPlaceholder() {
+            const newPlaceholder = document.createElement('div');
+            newPlaceholder.className = 'widget-placeholder';
+            newPlaceholder.dataset.widgetId = nextWidgetId++;
+            newPlaceholder.innerHTML = `
+                <div class="placeholder-content">
+                    <i class="fas fa-plus-circle placeholder-icon"></i>
+                    <span class="placeholder-text">Add Instrument</span>
+                </div>
+            `;
+
+            // Add event listener to new placeholder
+            newPlaceholder.addEventListener('click', (e) => {
+                currentWidgetId = e.target.closest('.widget-placeholder').dataset.widgetId;
+                openInstrumentModal();
+            });
+
+            // Insert before the add widget button
+            widgetGrid.insertBefore(newPlaceholder, addWidgetBtn);
+        }
+
+        // Global functions for widget controls
+        window.editWidget = function(widgetId) {
+            currentWidgetId = widgetId;
+            openInstrumentModal();
+        };
+
+        window.removeWidget = function(widgetId) {
+            const widget = document.querySelector(`[data-widget-id="${widgetId}"]`);
+            if (widget && confirm('Are you sure you want to remove this widget?')) {
+                // Convert back to placeholder
+                const placeholder = document.createElement('div');
+                placeholder.className = 'widget-placeholder';
+                placeholder.dataset.widgetId = widgetId;
+                placeholder.innerHTML = `
+                    <div class="placeholder-content">
+                        <i class="fas fa-plus-circle placeholder-icon"></i>
+                        <span class="placeholder-text">Add Instrument</span>
+                    </div>
+                `;
+
+                // Add event listener
+                placeholder.addEventListener('click', (e) => {
+                    currentWidgetId = e.target.closest('.widget-placeholder').dataset.widgetId;
+                    openInstrumentModal();
+                });
+
+                widget.parentNode.replaceChild(placeholder, widget);
+            }
+        };
+
+        // Initialize placeholder listeners
+        addPlaceholderListeners();
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && instrumentModal.classList.contains('active')) {
+                closeInstrumentModal();
+            }
+            if (e.key === 'Escape' && devicePanel.classList.contains('open')) {
+                closeDevicePanel();
+            }
+        });
+
+        // Device Tree Management System
+        const devicePanel = document.getElementById('devicePanel');
+        const devicePanelToggle = document.getElementById('devicePanelToggle');
+        const devicePanelClose = document.getElementById('devicePanelClose');
+        const deviceSearchInput = document.getElementById('deviceSearchInput');
+        const deviceTreeContainer = document.getElementById('deviceTreeContainer');
+        const selectedDeviceIndicator = document.getElementById('selectedDevice');
+        const selectedDeviceLabel = document.getElementById('selectedDeviceLabel');
+        const clearSelectedDevice = document.getElementById('clearSelectedDevice');
+
+        let selectedDevice = null;
+        let deviceTreeData = null;
+        let expandedNodes = new Set();
+
+        // Sample 5-level device tree structure
+        const deviceHierarchy = {
+            "North America": {
+                type: "region",
+                icon: "fas fa-globe-americas",
+                children: {
+                    "Atlantic Fleet": {
+                        type: "fleet",
+                        icon: "fas fa-water",
+                        children: {
+                            "Vessel Group Alpha": {
+                                type: "group",
+                                icon: "fas fa-layer-group",
+                                children: {
+                                    "MV Horizon": {
+                                        type: "vessel",
+                                        icon: "fas fa-ship",
+                                        children: {
+                                            "Engine Room": { type: "device", icon: "fas fa-cog", id: "mv-horizon-engine", selectable: true },
+                                            "Navigation": { type: "device", icon: "fas fa-compass", id: "mv-horizon-nav", selectable: true },
+                                            "Communication": { type: "device", icon: "fas fa-satellite-dish", id: "mv-horizon-comm", selectable: true }
+                                        }
+                                    },
+                                    "MV Explorer": {
+                                        type: "vessel",
+                                        icon: "fas fa-ship",
+                                        children: {
+                                            "Engine Room": { type: "device", icon: "fas fa-cog", id: "mv-explorer-engine", selectable: true },
+                                            "Navigation": { type: "device", icon: "fas fa-compass", id: "mv-explorer-nav", selectable: true },
+                                            "Cargo Hold": { type: "device", icon: "fas fa-boxes", id: "mv-explorer-cargo", selectable: true }
+                                        }
+                                    }
+                                }
+                            },
+                            "Vessel Group Beta": {
+                                type: "group",
+                                icon: "fas fa-layer-group",
+                                children: {
+                                    "MV Guardian": {
+                                        type: "vessel",
+                                        icon: "fas fa-ship",
+                                        children: {
+                                            "Engine Room": { type: "device", icon: "fas fa-cog", id: "mv-guardian-engine", selectable: true },
+                                            "Bridge": { type: "device", icon: "fas fa-compass", id: "mv-guardian-bridge", selectable: true },
+                                            "HVAC System": { type: "device", icon: "fas fa-wind", id: "mv-guardian-hvac", selectable: true }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "Pacific Fleet": {
+                        type: "fleet",
+                        icon: "fas fa-water",
+                        children: {
+                            "Coastal Operations": {
+                                type: "group",
+                                icon: "fas fa-layer-group",
+                                children: {
+                                    "MV Pacific Star": {
+                                        type: "vessel",
+                                        icon: "fas fa-ship",
+                                        children: {
+                                            "Main Engine": { type: "device", icon: "fas fa-cog", id: "mv-pacific-engine", selectable: true },
+                                            "Radar System": { type: "device", icon: "fas fa-radar", id: "mv-pacific-radar", selectable: true },
+                                            "Fuel Management": { type: "device", icon: "fas fa-gas-pump", id: "mv-pacific-fuel", selectable: true }
+                                        }
+                                    },
+                                    "MV Ocean Pioneer": {
+                                        type: "vessel",
+                                        icon: "fas fa-ship",
+                                        children: {
+                                            "Propulsion": { type: "device", icon: "fas fa-cog", id: "mv-pioneer-prop", selectable: true },
+                                            "Generator": { type: "device", icon: "fas fa-bolt", id: "mv-pioneer-gen", selectable: true },
+                                            "Fire Suppression": { type: "device", icon: "fas fa-fire-extinguisher", id: "mv-pioneer-fire", selectable: true }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "Europe": {
+                type: "region",
+                icon: "fas fa-globe-europe",
+                children: {
+                    "Mediterranean Fleet": {
+                        type: "fleet",
+                        icon: "fas fa-water",
+                        children: {
+                            "Port Operations": {
+                                type: "group",
+                                icon: "fas fa-layer-group",
+                                children: {
+                                    "MV Mediterranean": {
+                                        type: "vessel",
+                                        icon: "fas fa-ship",
+                                        children: {
+                                            "Main Engine": { type: "device", icon: "fas fa-cog", id: "mv-med-engine", selectable: true },
+                                            "Navigation": { type: "device", icon: "fas fa-compass", id: "mv-med-nav", selectable: true },
+                                            "Safety Systems": { type: "device", icon: "fas fa-shield-alt", id: "mv-med-safety", selectable: true }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        };
+
+        // Device panel toggle functions
+        function openDevicePanel() {
+            devicePanel.classList.add('open');
+            if (!deviceTreeData) {
+                renderDeviceTree();
+            }
+        }
+
+        function closeDevicePanel() {
+            devicePanel.classList.remove('open');
+        }
+
+        function toggleDevicePanel() {
+            if (devicePanel.classList.contains('open')) {
+                closeDevicePanel();
+            } else {
+                openDevicePanel();
+            }
+        }
+
+        // Event listeners for device panel
+        devicePanelToggle.addEventListener('click', toggleDevicePanel);
+        devicePanelClose.addEventListener('click', closeDevicePanel);
+
+        // Device selection functions
+        function selectDevice(deviceId, devicePath) {
+            selectedDevice = { id: deviceId, path: devicePath };
+            selectedDeviceLabel.textContent = devicePath;
+            selectedDeviceIndicator.classList.add('active');
+            
+            // Update all tree items
+            document.querySelectorAll('.device-tree-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            
+            // Mark selected item
+            const selectedItem = document.querySelector(`[data-device-id="${deviceId}"]`);
+            if (selectedItem) {
+                selectedItem.classList.add('selected');
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('selectedDevice', JSON.stringify(selectedDevice));
+        }
+
+        function clearDeviceSelection() {
+            selectedDevice = null;
+            selectedDeviceIndicator.classList.remove('active');
+            
+            // Clear selection from tree
+            document.querySelectorAll('.device-tree-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            
+            // Remove from localStorage
+            localStorage.removeItem('selectedDevice');
+        }
+
+        // Clear device selection event
+        clearSelectedDevice.addEventListener('click', clearDeviceSelection);
+
+        // Render device tree
+        function renderDeviceTree(searchTerm = '') {
+            deviceTreeContainer.innerHTML = '';
+            deviceTreeData = deviceHierarchy;
+            
+            Object.keys(deviceTreeData).forEach(key => {
+                const node = createTreeNode(key, deviceTreeData[key], '', 0, searchTerm);
+                if (node) {
+                    deviceTreeContainer.appendChild(node);
+                }
+            });
+        }
+
+        function createTreeNode(name, data, parentPath, level, searchTerm = '') {
+            const currentPath = parentPath ? `${parentPath} > ${name}` : name;
+            const hasChildren = data.children && Object.keys(data.children).length > 0;
+            const nodeId = `node-${Math.random().toString(36).substr(2, 9)}`;
+            
+            // Check if this node or any of its children match the search
+            const matchesSearch = !searchTerm || 
+                name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                (hasChildren && hasChildrenMatching(data.children, searchTerm));
+            
+            if (searchTerm && !matchesSearch) {
+                return null;
+            }
+
+            const nodeElement = document.createElement('div');
+            nodeElement.className = 'device-tree-node';
+            
+            const itemElement = document.createElement('div');
+            itemElement.className = 'device-tree-item';
+            if (data.selectable) {
+                itemElement.classList.add('selectable');
+                itemElement.dataset.deviceId = data.id;
+            }
+            
+            // Add indentation
+            for (let i = 0; i < level; i++) {
+                const indent = document.createElement('span');
+                indent.className = 'tree-indent';
+                itemElement.appendChild(indent);
+            }
+            
+            // Add expand/collapse button
+            if (hasChildren) {
+                const expandBtn = document.createElement('span');
+                expandBtn.className = 'tree-expand';
+                expandBtn.innerHTML = '<i class="fas fa-chevron-right"></i>';
+                expandBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    toggleNode(nodeId, expandBtn);
+                });
+                itemElement.appendChild(expandBtn);
+            } else {
+                const spacer = document.createElement('span');
+                spacer.className = 'tree-expand';
+                itemElement.appendChild(spacer);
+            }
+            
+            // Add icon
+            const icon = document.createElement('i');
+            icon.className = `tree-icon ${data.icon}`;
+            itemElement.appendChild(icon);
+            
+            // Add label
+            const label = document.createElement('span');
+            label.className = 'tree-label';
+            label.textContent = name;
+            itemElement.appendChild(label);
+            
+            // Add click handler for selectable devices
+            if (data.selectable) {
+                itemElement.addEventListener('click', () => {
+                    selectDevice(data.id, currentPath);
+                    closeDevicePanel();
+                });
+            }
+            
+            nodeElement.appendChild(itemElement);
+            
+            // Add children container
+            if (hasChildren) {
+                const childrenContainer = document.createElement('div');
+                childrenContainer.className = 'tree-children';
+                childrenContainer.id = `children-${nodeId}`;
+                
+                Object.keys(data.children).forEach(childKey => {
+                    const childNode = createTreeNode(childKey, data.children[childKey], currentPath, level + 1, searchTerm);
+                    if (childNode) {
+                        childrenContainer.appendChild(childNode);
+                    }
+                });
+                
+                nodeElement.appendChild(childrenContainer);
+                
+                // Auto-expand if searching
+                if (searchTerm && matchesSearch) {
+                    expandedNodes.add(nodeId);
+                    childrenContainer.classList.add('expanded');
+                    itemElement.querySelector('.tree-expand').classList.add('expanded');
+                }
+            }
+            
+            return nodeElement;
+        }
+
+        function hasChildrenMatching(children, searchTerm) {
+            for (const key in children) {
+                if (key.toLowerCase().includes(searchTerm.toLowerCase())) {
+                    return true;
+                }
+                if (children[key].children && hasChildrenMatching(children[key].children, searchTerm)) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        function toggleNode(nodeId, expandBtn) {
+            const childrenContainer = document.getElementById(`children-${nodeId}`);
+            
+            if (expandedNodes.has(nodeId)) {
+                expandedNodes.delete(nodeId);
+                childrenContainer.classList.remove('expanded');
+                expandBtn.classList.remove('expanded');
+            } else {
+                expandedNodes.add(nodeId);
+                childrenContainer.classList.add('expanded');
+                expandBtn.classList.add('expanded');
+            }
+        }
+
+        // Search functionality
+        let searchTimeout;
+        deviceSearchInput.addEventListener('input', (e) => {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => {
+                renderDeviceTree(e.target.value);
+            }, 300);
+        });
+
+        // Load saved device selection
+        const savedDevice = localStorage.getItem('selectedDevice');
+        if (savedDevice) {
+            try {
+                const device = JSON.parse(savedDevice);
+                selectedDevice = device;
+                selectedDeviceLabel.textContent = device.path;
+                selectedDeviceIndicator.classList.add('active');
+            } catch (e) {
+                console.warn('Failed to load saved device selection');
+            }
+        }
+
+        // Modify external links to include device context
+        function addDeviceContextToUrl(originalUrl) {
+            if (!selectedDevice) return originalUrl;
+            
+            const url = new URL(originalUrl);
+            url.searchParams.set('device', selectedDevice.id);
+            url.searchParams.set('context', selectedDevice.path);
+            return url.toString();
+        }
+
+        // Update external links when device is selected
+        function updateExternalLinks() {
+            const externalLinks = document.querySelectorAll('a[target="_blank"]');
+            externalLinks.forEach(link => {
+                if (link.dataset.originalHref) {
+                    // Restore original URL first
+                    link.href = link.dataset.originalHref;
+                } else {
+                    // Save original URL
+                    link.dataset.originalHref = link.href;
+                }
+                
+                if (selectedDevice) {
+                    link.href = addDeviceContextToUrl(link.href);
+                }
+            });
+        }
+
+        // Override the selectDevice function to update links
+        const originalSelectDevice = selectDevice;
+        selectDevice = function(deviceId, devicePath) {
+            originalSelectDevice(deviceId, devicePath);
+            updateExternalLinks();
+        };
+
+        // Override the clearDeviceSelection function to update links
+        const originalClearDeviceSelection = clearDeviceSelection;
+        clearDeviceSelection = function() {
+            originalClearDeviceSelection();
+            updateExternalLinks();
+        };
+
+        // Initialize external links on page load
+        updateExternalLinks();
+    </script>
+</body>
+</html> 

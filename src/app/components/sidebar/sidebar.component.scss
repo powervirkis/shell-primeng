@@ -1,0 +1,157 @@
+.sidebar {
+  width: 280px;
+  background: var(--sidebar-bg);
+  backdrop-filter: blur(10px);
+  border-right: 1px solid var(--sidebar-border);
+  transition: width 0.3s ease;
+  position: relative;
+  box-shadow: 2px 0 10px var(--sidebar-shadow);
+  height: 100vh;
+  overflow-y: auto;
+  
+  &.collapsed {
+    width: 70px;
+    
+    .menu-text,
+    .logo-text {
+      opacity: 0;
+      width: 0;
+      overflow: hidden;
+    }
+    
+    .dropdown-arrow {
+      display: none;
+    }
+    
+    .submenu {
+      display: none;
+    }
+  }
+}
+
+
+
+.sidebar-header {
+  padding: 20px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--text-primary);
+  
+  .logo-icon {
+    color: #667eea;
+  }
+  
+  .logo-text {
+    transition: opacity 0.3s ease, width 0.3s ease;
+  }
+}
+
+.sidebar-menu {
+  padding: 20px 0;
+}
+
+.menu-item {
+  margin-bottom: 5px;
+}
+
+.menu-link {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: all 0.2s;
+  position: relative;
+  cursor: pointer;
+  
+  &:hover {
+    background: var(--hover-bg);
+    color: #667eea;
+  }
+  
+  &.active {
+    background: var(--active-bg);
+    color: #667eea;
+    border-right: 3px solid #667eea;
+  }
+}
+
+.menu-icon {
+  width: 20px;
+  margin-right: 12px;
+  text-align: center;
+}
+
+.menu-text {
+  flex: 1;
+  transition: opacity 0.3s ease;
+}
+
+.dropdown-arrow {
+  transition: transform 0.2s;
+}
+
+.menu-link[aria-expanded="true"] .dropdown-arrow {
+  transform: rotate(90deg);
+}
+
+.submenu {
+  animation: slideDown 0.3s ease-out;
+  background: var(--submenu-bg);
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.submenu-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px 10px 52px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: all 0.2s;
+  font-size: 14px;
+  cursor: pointer;
+  
+  &:hover {
+    background: var(--hover-bg);
+    color: #667eea;
+  }
+
+}
+
+// Mobile responsiveness
+@media (max-width: 768px) {
+  .sidebar {
+    width: 70px;
+    
+    &:not(.collapsed) {
+      width: 100%;
+      position: fixed;
+      z-index: 1000;
+    }
+  }
+  
+  .sidebar-collapse-btn {
+    display: none !important;
+  }
+}

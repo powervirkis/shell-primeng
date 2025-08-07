@@ -1,0 +1,54 @@
+<div class="header">
+  <!-- Title -->
+  <h1 class="header-title">Fleet Management Dashboard</h1>
+  
+  <!-- Header Controls -->
+  <div class="header-controls">
+    <!-- Search Box -->
+    <div class="search-box">
+      <span class="p-input-icon-left">
+        <i class="pi pi-search"></i>
+        <input 
+          type="text" 
+          pInputText 
+          placeholder="Search..."
+          [(ngModel)]="searchTerm"
+          (keyup.enter)="onSearch()"
+          class="search-input" />
+      </span>
+    </div>
+    
+    <!-- Selected Device Indicator -->
+    <div *ngIf="selectedDevice" class="selected-device">
+      <p-chip 
+        [label]="selectedDevice.path"
+        icon="pi pi-microchip"
+        [removable]="true"
+        (onRemove)="clearSelectedDevice()"
+        styleClass="device-chip">
+      </p-chip>
+    </div>
+    
+    <!-- Theme Toggle -->
+    <p-button 
+      [icon]="getThemeIcon()"
+      [text]="true"
+      [rounded]="true"
+      (onClick)="toggleTheme()"
+      [pTooltip]="getThemeTooltip()"
+      tooltipPosition="bottom"
+      class="theme-toggle">
+    </p-button>
+    
+    <!-- User Info -->
+    <div class="user-info">
+      <span class="user-name">Admin User</span>
+      <p-avatar 
+        label="AU"
+        size="normal"
+        shape="circle"
+        styleClass="user-avatar">
+      </p-avatar>
+    </div>
+  </div>
+</div>

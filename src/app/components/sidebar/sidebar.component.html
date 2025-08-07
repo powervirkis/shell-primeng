@@ -1,0 +1,35 @@
+<div class="sidebar" [ngClass]="{ collapsed: collapsed }">
+  
+  <!-- Logo -->
+  <div class="sidebar-header">
+    <div class="logo">
+      <i class="pi pi-mobile logo-icon"></i>
+      <span class="logo-text" *ngIf="!collapsed">Fleet Admin</span>
+    </div>
+  </div>
+  
+  <!-- Navigation Menu -->
+  <div class="sidebar-menu">
+    <div *ngFor="let item of menuItems" class="menu-item">
+      <a 
+        class="menu-link"
+        [class.has-submenu]="item.items && item.items.length > 0"
+        (click)="handleMenuClick(item, $event)"
+        [attr.aria-expanded]="isMenuExpanded(item.label!)">
+        <i [class]="item.icon" class="menu-icon"></i>
+        <span class="menu-text" *ngIf="!collapsed">{{ item.label }}</span>
+        <i *ngIf="item.items && item.items.length > 0 && !collapsed" 
+           class="pi pi-chevron-right dropdown-arrow"></i>
+      </a>
+      
+      <!-- Submenu -->
+      <div *ngIf="item.items && item.items.length > 0 && !collapsed && isMenuExpanded(item.label!)" class="submenu">
+        <a *ngFor="let subItem of item.items" 
+           class="submenu-link"
+           (click)="handleMenuClick(subItem, $event)">
+          {{ subItem.label }}
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

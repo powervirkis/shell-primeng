@@ -1,0 +1,258 @@
+@import "primeng/resources/themes/saga-blue/theme.css";
+@import "primeng/resources/primeng.css";
+@import "primeicons/primeicons.css";
+
+:root {
+  /* Light theme variables */
+  --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --sidebar-bg: rgba(255, 255, 255, 0.95);
+  --sidebar-border: rgba(255, 255, 255, 0.2);
+  --sidebar-shadow: rgba(0, 0, 0, 0.1);
+  --text-primary: #4a5568;
+  --text-secondary: #718096;
+  --text-main: #2d3748;
+  --card-bg: rgba(255, 255, 255, 0.95);
+  --card-shadow: rgba(0, 0, 0, 0.1);
+  --border-color: rgba(0, 0, 0, 0.1);
+  --border-hover: rgba(102, 126, 234, 0.3);
+  --hover-bg: rgba(102, 126, 234, 0.1);
+  --active-bg: rgba(102, 126, 234, 0.2);
+  --submenu-bg: rgba(0, 0, 0, 0.05);
+  --search-bg: rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="dark"] {
+  /* Dark theme variables */
+  --bg-gradient: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+  --sidebar-bg: rgba(26, 32, 44, 0.95);
+  --sidebar-border: rgba(255, 255, 255, 0.1);
+  --sidebar-shadow: rgba(0, 0, 0, 0.3);
+  --text-primary: #e2e8f0;
+  --text-secondary: #a0aec0;
+  --text-main: #f7fafc;
+  --card-bg: rgba(45, 55, 72, 0.95);
+  --card-shadow: rgba(0, 0, 0, 0.3);
+  --border-color: rgba(255, 255, 255, 0.1);
+  --border-hover: rgba(102, 126, 234, 0.5);
+  --hover-bg: rgba(102, 126, 234, 0.2);
+  --active-bg: rgba(102, 126, 234, 0.3);
+  --submenu-bg: rgba(255, 255, 255, 0.05);
+  --search-bg: rgba(255, 255, 255, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg-gradient);
+  min-height: 100vh;
+  color: var(--text-main);
+  transition: all 0.3s ease;
+  margin: 0;
+}
+
+// PrimeNG component overrides
+.p-sidebar {
+  background: var(--sidebar-bg) !important;
+  border: 1px solid var(--sidebar-border) !important;
+  box-shadow: -2px 0 10px var(--sidebar-shadow) !important;
+  backdrop-filter: blur(10px);
+}
+
+.p-tree {
+  background: transparent !important;
+  border: none !important;
+  
+  .p-tree-container {
+    background: transparent !important;
+  }
+  
+  .p-treenode {
+    .p-treenode-content {
+      background: transparent !important;
+      color: var(--text-primary) !important;
+      border-radius: 6px;
+      transition: all 0.2s;
+      
+      &:hover {
+        background: var(--hover-bg) !important;
+      }
+      
+      &.p-highlight {
+        background: var(--active-bg) !important;
+        color: #667eea !important;
+      }
+    }
+    
+    .p-treenode-icon {
+      color: #667eea !important;
+    }
+  }
+}
+
+.p-inputtext {
+  background: var(--search-bg) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-color) !important;
+  
+  &:focus {
+    border-color: #667eea !important;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.2) !important;
+  }
+  
+  &::placeholder {
+    color: var(--text-secondary) !important;
+  }
+}
+
+.p-button {
+  &.p-button-text {
+    background: transparent !important;
+    color: var(--text-primary) !important;
+    border: none !important;
+    
+    &:hover {
+      background: var(--hover-bg) !important;
+    }
+  }
+  
+  &.p-button-rounded {
+    border-radius: 50% !important;
+  }
+}
+
+.p-card {
+  background: var(--card-bg) !important;
+  border: none !important;
+  box-shadow: 0 8px 32px var(--card-shadow) !important;
+  backdrop-filter: blur(10px);
+  border-radius: 15px !important;
+  
+  .p-card-body {
+    padding: 25px !important;
+  }
+  
+  .p-card-content {
+    padding: 0 !important;
+  }
+}
+
+.p-dialog {
+  .p-dialog-content {
+    background: var(--card-bg) !important;
+    color: var(--text-main) !important;
+  }
+  
+  .p-dialog-header {
+    background: var(--card-bg) !important;
+    color: var(--text-main) !important;
+    border-bottom: 1px solid var(--border-color) !important;
+  }
+}
+
+.p-menubar {
+  background: var(--sidebar-bg) !important;
+  border: 1px solid var(--sidebar-border) !important;
+  border-radius: 0 !important;
+  
+  .p-menubar-root-list {
+    > .p-menuitem {
+      > .p-menuitem-link {
+        color: var(--text-primary) !important;
+        
+        &:hover {
+          background: var(--hover-bg) !important;
+          color: #667eea !important;
+        }
+        
+        &.p-menuitem-link-active {
+          background: var(--active-bg) !important;
+          color: #667eea !important;
+        }
+      }
+    }
+  }
+  
+  .p-submenu-list {
+    background: var(--submenu-bg) !important;
+    border: 1px solid var(--border-color) !important;
+    
+    .p-menuitem-link {
+      color: var(--text-secondary) !important;
+      
+      &:hover {
+        background: var(--hover-bg) !important;
+        color: #667eea !important;
+      }
+    }
+  }
+}
+
+// Custom utility classes
+.glass-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  box-shadow: 0 8px 32px var(--card-shadow);
+  border: 1px solid var(--border-color);
+}
+
+.gradient-bg {
+  background: var(--bg-gradient);
+}
+
+.text-primary {
+  color: var(--text-primary);
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.text-main {
+  color: var(--text-main);
+}
+
+// Animation utilities
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.slide-in-right {
+  animation: slideInRight 0.3s ease-in-out;
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+// Layout utilities
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.full-height {
+  height: 100vh;
+}
+
+.overflow-hidden {
+  overflow: hidden;
+}

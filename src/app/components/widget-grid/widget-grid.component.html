@@ -1,0 +1,83 @@
+<div class="widget-grid">
+  <!-- Widget Cards -->
+  <div *ngFor="let widget of widgets" class="widget-container">
+    
+    <!-- Empty Widget Placeholder -->
+    <div *ngIf="!widget.template" 
+         class="widget-placeholder"
+         (click)="onAddInstrument(widget.id)">
+      <div class="placeholder-content">
+        <i class="pi pi-plus-circle placeholder-icon"></i>
+        <span class="placeholder-text">Add Instrument</span>
+      </div>
+    </div>
+    
+    <!-- Populated Widget -->
+    <p-card *ngIf="widget.template" class="widget-card">
+      <!-- Widget Controls -->
+      <div class="widget-controls">
+        <p-button 
+          icon="pi pi-pencil"
+          [text]="true"
+          [rounded]="true"
+          size="small"
+          (onClick)="onEditWidget(widget.id)"
+          pTooltip="Edit"
+          class="control-btn">
+        </p-button>
+        <p-button 
+          icon="pi pi-trash"
+          [text]="true"
+          [rounded]="true"
+          size="small"
+          (onClick)="onRemoveWidget(widget.id)"
+          pTooltip="Remove"
+          class="control-btn">
+        </p-button>
+      </div>
+      
+      <!-- Widget Content -->
+      <div class="widget-header">
+        <span class="widget-title">{{ widget.template.title }}</span>
+        <div class="widget-icon" [style.background]="widget.template.gradient">
+          <i [class]="widget.template.icon"></i>
+        </div>
+      </div>
+      
+      <div class="widget-value">{{ widget.template.value }}</div>
+      
+      <div class="widget-change" [ngClass]="getChangeClass(widget.template.changeType)">
+        <i [class]="getChangeIcon(widget.template.changeType)"></i>
+        <span>{{ widget.template.change }}</span>
+      </div>
+    </p-card>
+  </div>
+  
+  <!-- Add New Widget Button -->
+  <div class="add-widget-container">
+    <div class="add-widget-btn" (click)="onAddNewWidget()">
+      <i class="pi pi-plus add-icon"></i>
+      <span class="add-text">Add New Widget</span>
+    </div>
+  </div>
+</div>
+
+<!-- Instrument Selection Modal -->
+<p-dialog 
+  header="Select Instrument"
+  [(visible)]="showInstrumentModal"
+  [modal]="true"
+  [style]="{ width: '600px', maxHeight: '80vh' }"
+  [closable]="true"
+  (onHide)="closeInstrumentModal()">
+  
+  <div class="instrument-grid">
+    <div *ngFor="let option of instrumentOptions" 
+         class="instrument-option"
+         (click)="onSelectInstrument(option.key)">
+      <i [class]="option.icon" class="instrument-icon"></i>
+      <div class="instrument-name">{{ option.name }}</div>
+      <div class="instrument-desc">{{ option.description }}</div>
+    </div>
+  </div>
+</p-dialog>

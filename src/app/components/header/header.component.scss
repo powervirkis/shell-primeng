@@ -1,0 +1,157 @@
+.header {
+  background: var(--card-bg);
+  backdrop-filter: blur(10px);
+  padding: 20px 30px;
+  border-bottom: 1px solid var(--sidebar-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 10px var(--card-shadow);
+}
+
+.header-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.search-box {
+  position: relative;
+  
+  .p-input-icon-left {
+    position: relative;
+    
+    > i {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-secondary);
+      z-index: 2;
+    }
+    
+    .search-input {
+      width: 300px;
+      padding-left: 40px;
+      height: 40px;
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      background: var(--search-bg);
+      color: var(--text-primary);
+      font-size: 14px;
+      transition: all 0.2s;
+      
+      &::placeholder {
+        color: var(--text-secondary);
+        opacity: 0.7;
+      }
+      
+      &:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        background: var(--card-bg);
+      }
+      
+      &:hover {
+        border-color: var(--border-hover);
+      }
+    }
+  }
+}
+
+.selected-device {
+  ::ng-deep .device-chip {
+    .p-chip {
+      background: var(--search-bg) !important;
+      color: var(--text-primary) !important;
+      border: 1px solid var(--border-color) !important;
+      font-size: 12px !important;
+      max-width: 200px;
+      
+      .p-chip-text {
+        max-width: 150px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      
+      .p-chip-icon {
+        color: #667eea !important;
+      }
+      
+      .p-chip-remove-icon {
+        color: var(--text-secondary) !important;
+        
+        &:hover {
+          color: var(--text-primary) !important;
+        }
+      }
+    }
+  }
+}
+
+.theme-toggle {
+  width: 36px !important;
+  height: 36px !important;
+  
+  &:hover {
+    background: var(--hover-bg) !important;
+    transform: scale(1.1);
+  }
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  
+  .user-name {
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+  
+  ::ng-deep .user-avatar {
+    .p-avatar {
+      background: linear-gradient(45deg, #667eea, #764ba2) !important;
+      color: white !important;
+      font-weight: bold !important;
+    }
+  }
+}
+
+// Mobile responsiveness
+@media (max-width: 768px) {
+  .header {
+    padding: 15px 20px;
+  }
+  
+  .header-title {
+    font-size: 20px;
+  }
+  
+  .header-controls {
+    gap: 10px;
+    
+    .search-box {
+      .p-input-icon-left .search-input {
+        width: 150px;
+      }
+    }
+    
+    .user-name {
+      display: none;
+    }
+    
+    .selected-device {
+      display: none;
+    }
+  }
+}

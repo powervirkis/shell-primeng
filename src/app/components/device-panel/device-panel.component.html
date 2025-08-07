@@ -1,0 +1,68 @@
+<!-- Device Panel Toggle Button -->
+<p-button 
+  class="device-panel-toggle"
+  icon="pi pi-sitemap"
+  [text]="true"
+  [rounded]="true"
+  (onClick)="togglePanel()"
+  pTooltip="Device Tree"
+  tooltipPosition="left">
+</p-button>
+
+<!-- Device Panel Sidebar -->
+<p-sidebar 
+  [(visible)]="visible"
+  position="right"
+  [modal]="false"
+  [showCloseIcon]="false"
+  styleClass="device-panel-sidebar"
+  [style]="{ width: '350px' }">
+  
+  <!-- Panel Header -->
+  <ng-template pTemplate="header">
+    <div class="device-panel-header">
+      <h3 class="device-panel-title">Device Tree</h3>
+      <p-button 
+        icon="pi pi-times"
+        [text]="true"
+        [rounded]="true"
+        (onClick)="closePanel()"
+        class="close-btn">
+      </p-button>
+    </div>
+  </ng-template>
+  
+  <!-- Search Box -->
+  <div class="device-search">
+    <span class="p-input-icon-left">
+      <i class="pi pi-search"></i>
+      <input 
+        type="text" 
+        pInputText 
+        placeholder="Search devices..."
+        [(ngModel)]="searchTerm"
+        (input)="onSearchChange()"
+        class="search-input" />
+    </span>
+  </div>
+  
+  <!-- Device Tree -->
+  <div class="device-tree-container">
+    <p-tree 
+      [value]="treeNodes"
+      selectionMode="single"
+      [(selection)]="selectedNode"
+      (onNodeSelect)="onNodeSelect($event)"
+      [style]="{ border: 'none' }"
+      [loading]="false">
+      
+      <ng-template let-node pTemplate="default">
+        <div class="tree-node-content" 
+             [class.selectable]="node.selectable">
+          <i [class]="node.icon" class="tree-node-icon"></i>
+          <span class="tree-node-label">{{ node.label }}</span>
+        </div>
+      </ng-template>
+    </p-tree>
+  </div>
+</p-sidebar>

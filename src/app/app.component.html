@@ -1,0 +1,106 @@
+<div class="app-container">
+  <!-- Sidebar Collapse Toggle -->
+  <p-button 
+    class="sidebar-collapse-btn"
+    [class.collapsed]="sidebarCollapsed"
+    icon="pi pi-chevron-left"
+    (onClick)="toggleSidebar()"
+    [text]="true"
+    [rounded]="true"
+    pTooltip="Toggle Sidebar"
+    [tooltipPosition]="sidebarCollapsed ? 'right' : 'left'">
+  </p-button>
+
+  <!-- Main Layout -->
+  <div class="main-layout">
+    <!-- Sidebar -->
+    <app-sidebar #sidebar></app-sidebar>
+    
+    <!-- Main Content Area -->
+    <div class="content-area">
+      <!-- Header -->
+      <app-header></app-header>
+      
+      <!-- Dashboard Content -->
+      <div class="dashboard-content">
+        <!-- Widget Grid -->
+        <app-widget-grid></app-widget-grid>
+        
+        <!-- Charts Section -->
+        <div class="charts-section">
+          <div class="charts-grid">
+            <!-- Performance Chart -->
+            <p-card class="chart-card">
+              <ng-template pTemplate="header">
+                <div class="chart-header">
+                  <h3 class="chart-title">Fleet Performance Analytics</h3>
+                  <select class="chart-selector">
+                    <option>Last 7 days</option>
+                    <option>Last 30 days</option>
+                    <option>Last 3 months</option>
+                  </select>
+                </div>
+              </ng-template>
+              
+              <div class="chart-placeholder">
+                📊 Performance Chart Placeholder
+              </div>
+            </p-card>
+            
+            <!-- Activity Feed -->
+            <p-card class="activity-card">
+              <ng-template pTemplate="header">
+                <h3 class="chart-title">Recent Activity</h3>
+              </ng-template>
+              
+              <div class="activity-list">
+                <div class="activity-item">
+                  <div class="activity-icon vessel-activity">
+                    <i class="pi pi-mobile"></i>
+                  </div>
+                  <div class="activity-content">
+                    <div class="activity-title">Vessel MV-001 completed route</div>
+                    <div class="activity-time">2 minutes ago</div>
+                  </div>
+                </div>
+                
+                <div class="activity-item">
+                  <div class="activity-icon alert-activity">
+                    <i class="pi pi-exclamation-triangle"></i>
+                  </div>
+                  <div class="activity-content">
+                    <div class="activity-title">Engine alert on Vessel MV-045</div>
+                    <div class="activity-time">15 minutes ago</div>
+                  </div>
+                </div>
+                
+                <div class="activity-item">
+                  <div class="activity-icon maintenance-activity">
+                    <i class="pi pi-wrench"></i>
+                  </div>
+                  <div class="activity-content">
+                    <div class="activity-title">Maintenance scheduled for MV-023</div>
+                    <div class="activity-time">1 hour ago</div>
+                  </div>
+                </div>
+                
+                <div class="activity-item">
+                  <div class="activity-icon report-activity">
+                    <i class="pi pi-chart-line"></i>
+                  </div>
+                  <div class="activity-content">
+                    <div class="activity-title">Weekly performance report generated</div>
+                    <div class="activity-time">3 hours ago</div>
+                  </div>
+                </div>
+              </div>
+            </p-card>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Device Panel -->
+  <app-device-panel></app-device-panel>
+</div>
